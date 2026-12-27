@@ -46,8 +46,4 @@ Test prices are synthetic and never written to `data/`.
 
 ## Copy on the website
 
-`zack7891.github.io/demos/sp500/` holds a copy of the app. It does **not** update itself: this repo's workflow cannot write to another repo. After a data run, copy `data/` across and push:
-
-```sh
-cp data/* ../zack7891.github.io/demos/sp500/data/
-```
+`zack7891.github.io/demos/sp500/` holds a copy of the app. The website repo runs its own copy of the data script (`tools/sp500/`) every weekday, so its data stays current without a token or manual copying. Changes to the app or script here must be copied across by hand.
