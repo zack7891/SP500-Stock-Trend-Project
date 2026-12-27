@@ -4,15 +4,11 @@ A browser tool for an individual investor. Pick a period and see which current S
 
 It is plain HTML, CSS and JavaScript with no build step. All calculations run in the browser on static files in `data/`.
 
-## First run: create the data
+**[Open the live demo](https://zack7891.github.io/demos/sp500/)**
 
-The repo starts with **no market data**, and the page says so until the workflow has run.
+## Data updates
 
-1. Open the **Actions** tab and choose **Update data**.
-2. Click **Run workflow**, keep the default branch, and confirm.
-3. When it finishes it commits `data/prices_monthly.csv`, `data/constituents.csv` and `data/meta.json`.
-
-After that it runs every weekday evening after the US close. No API key or secret is needed.
+The **Update data** workflow runs every weekday evening after the US close and commits the results to `data/`. No API key or secret is needed. To run it by hand, open the **Actions** tab, choose **Update data**, and click **Run workflow**.
 
 If a run fails, the last good files stay in place and the log gives the reason. If you have checked a "past returns changed" or "price count fell" failure and the new data is right, run it again with **accept_changes** ticked.
 
@@ -44,6 +40,6 @@ python scripts/fetch_data.py
 
 Test prices are synthetic and never written to `data/`.
 
-## Copy on the website
+## Live demo
 
-`zack7891.github.io/demos/sp500/` holds a copy of the app. The website repo runs its own copy of the data script (`tools/sp500/`) every weekday, so its data stays current without a token or manual copying. Changes to the app or script here must be copied across by hand.
+The live demo is hosted in the [zack7891.github.io](https://github.com/zack7891/zack7891.github.io) repo under `demos/sp500/`, styled to match that site. It refreshes its own data every weekday. Changes to the app or script here must be copied across by hand.
